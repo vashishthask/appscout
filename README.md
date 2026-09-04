@@ -279,3 +279,97 @@ CareLog is a shadow-record app for US home health aides. It passed all eight gat
 ## License
 
 MIT. Use it, fork it, build on it. If you find a good idea with it, ship the app.
+
+---
+
+## How to Reuse This Framework
+
+### Total time from domain to build decision
+
+| Step | Active time | Elapsed time |
+|------|-------------|--------------|
+| Pick domain | 30 min | 30 min |
+| Collect reviews | 2 hours | 2 hours |
+| Score incumbents | 30 min | 30 min |
+| Gap analysis + spotcheck | 1 hour | 1 hour |
+| Eight gates research | 3 hours | 3 hours |
+| Reddit posts + wait | 15 min | 72 hours |
+| Verdict document | 1 hour | 1 hour |
+| Store listing | 2 hours | 2 hours |
+| **Total** | **~10 hours** | **~4-5 days** |
+
+10 hours of active work spread over 4-5 days. The alternative is 4-6 weeks building something nobody wants.
+
+### Step 1 — Pick a domain, not an idea
+
+Don't start with "I want to build an app for X." Start with a domain where you have familiarity or curiosity — gig workers, landlords, teachers, nurses, truckers, small restaurant owners. The idea comes from the evidence, not before it.
+
+### Step 2 — Run appscout collect
+
+Pick a Play Store category adjacent to your domain. Pull the top 50 apps and their reviews into SQLite.
+
+```bash
+python run.py collect --category "your category" --max-apps 50
+```
+
+If the category average rating is above 4.4 with recent updates and no clear complaint theme — stop. Pick a different domain. Don't force a weak idea through.
+
+### Step 3 — Score incumbents
+
+```bash
+python incumbents.py --category "your category"
+```
+
+Looking for: average rating below 4.2, high percentage of apps not updated recently, a recurring complaint theme across multiple apps.
+
+### Step 4 — Run gap analysis and spotcheck
+
+```bash
+python run.py analyze --category "your category"
+python run.py spotcheck --n 10
+```
+
+Read the actual review rows the gap claim cites. Does the evidence say what the analysis claims? This is the semantic drift check — your eyes, not the machine.
+
+### Step 5 — Apply the eight gates manually
+
+Take the top gap candidate and walk it through all eight gates. One sentence per gate, written down. Gates requiring external research:
+
+- **Gate 1:** Google the problem + enforcement records (DOL, CFPB, state labour agencies)
+- **Gate 2:** Search Reddit for workarounds ("does anyone keep their own X")
+- **Gate 6:** Find specific communities — subreddit names, Facebook groups, TikTok hashtags
+
+### Step 6 — Reddit validation posts
+
+Post 2-3 open questions in the communities you found. Don't mention an app. Don't mention you're building anything. Just ask about the behaviour.
+
+Wait 48-72 hours. 3+ independent responses confirming the problem = signal. Silence or reframing = the problem isn't what you thought.
+
+### Step 7 — Verdict
+
+- 8/8 gates + 3+ Reddit responses = **BUILD**
+- 6-7/8 gates + 2 Reddit responses = **MARGINAL** — note which gate is weak
+- Below 6/8 = **PICK ANOTHER** — back to step 1
+
+Write the verdict as a table: one row per gate, one cell for evidence. This becomes the PRD foundation.
+
+### Step 8 — Write the store listing before code
+
+Before Flutter. Before pubspec.yaml. Before anything. Write:
+- App title
+- Short description (80 characters)
+- Long description
+- Five screenshot captions
+
+If you can't write a compelling store listing, the idea isn't clear enough yet.
+
+### What makes the second idea faster
+
+Everything from the first app carries over:
+- appscout already set up and working
+- Play Console account, Firebase project template, RevenueCat account
+- Flutter + SQLite + RevenueCat boilerplate
+- CLAUDE.md pattern
+- Knowledge of which communities respond to research questions
+
+The second idea should take half the time of the first. The tenth should be nearly automatic.
