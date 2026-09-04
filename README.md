@@ -1,172 +1,281 @@
 # appscout
 
-Evidence-grounded screening for app ideas. The point is not that the model is
-asked to be honest about where facts came from — it is that facts never pass
-through the model at all.
+A pipeline for finding, validating, and selecting mobile app ideas worth building — before writing a single line of code.
+
+Built to answer one question: **is this problem real enough, and the market weak enough, that a solo developer can win?**
+
+---
+
+## The Problem This Solves
+
+Most indie apps fail not because they were built badly, but because the idea was never validated. The developer assumed a problem existed, built for weeks, and shipped to silence.
+
+appscout inverts this. Evidence comes first. Code comes last.
+
+---
+
+## The Eight-Step Validation Framework
+
+Every idea goes through eight gates, in order. An idea that fails any gate is dropped — not refined, not reconsidered, dropped. Moving on is faster than convincing yourself a weak idea is strong.
+
+### Gate 1 — Does the problem exist in the wild?
+
+Evidence, not assumption. Look for the problem in:
+- App Store / Play Store reviews of existing apps (1-3 star reviews name the pain explicitly)
+- Reddit threads where people describe workarounds
+- Employer review sites (Payscale, Glassdoor, Indeed) where workers describe daily friction
+- Government enforcement records (DOL, CFPB) where the problem has caused legal action
+
+**Pass criteria:** At least 3 independent sources, not asking about the problem — experiencing it.
+
+**Fail signal:** You're finding articles about the problem, not people with the problem.
+
+---
+
+### Gate 2 — Is the behaviour already happening?
+
+The strongest signal is not that people *want* a solution. It's that they've already built one themselves — badly.
+
+Look for:
+- Manual workarounds (spreadsheets, Notes apps, paper logs)
+- Informal systems that solve the problem imperfectly
+- Community-created tools (Reddit threads, shared Google Sheets)
+
+**Pass criteria:** People are already doing the thing your app would do, just without a proper tool.
+
+**Fail signal:** The problem exists but nobody is attempting to solve it at all — this usually means the pain isn't strong enough to motivate action.
+
+---
+
+### Gate 3 — Is the category weak?
+
+A real problem in a well-served market is not an opportunity. Check the incumbents:
+
+- Average rating of top 10 apps in the category
+- Percentage of apps rated below 4.2 (below this = user dissatisfaction)
+- Most common complaint themes in 1-3 star reviews
+- Last update date (old = abandoned = opportunity)
+- Download volume vs rating (high downloads + low rating = captive unhappy users)
+
+**Pass criteria:** >50% of category apps rated below 4.2, OR a clear gap theme appearing across multiple apps that none address.
+
+**Fail signal:** Category average above 4.4, recent updates, no recurring complaint theme.
+
+---
+
+### Gate 4 — Is the gap buildable by one person?
+
+Not every gap is a product opportunity. Some gaps exist because:
+- The solution requires backend infrastructure (not solo-buildable)
+- The solution requires partnerships (agencies, insurers, employers)
+- The regulatory environment is prohibitive
+- The gap is a feature request for the incumbent, not a standalone product
+
+**Pass criteria:** The core value can be delivered by a mobile app with local-first architecture, no backend, and no third-party dependencies you don't control.
+
+**Fail signal:** The solution requires an API that isn't public, a partnership with an incumbent, or ongoing server infrastructure from day one.
+
+---
+
+### Gate 5 — Is there a natural paywall?
+
+Free apps without a clear monetisation path are hobbies. The paywall must:
+- Solve a distinct second job (the first job is free, the second job is paid)
+- Be felt as worth paying for by the specific user
+- Not paywall the core value (history, access to entered data)
+
+**Pass criteria:** You can describe in one sentence what the free tier does and what the paid tier adds, and the paid tier solves a distinct pain.
+
+**Fail signal:** The paywall is on features, not on outcomes. "Unlimited X" is weaker than "catch your short paycheck."
+
+---
+
+### Gate 6 — Is the user reachable?
+
+Distribution is the hardest problem in indie apps. Before building, identify:
+- Where the target user congregates online (specific subreddits, Facebook groups, TikTok hashtags)
+- Whether they have a shared identity (home health aides, freelancers, landlords)
+- Whether you can post in those communities without being spam
+
+**Pass criteria:** At least 2 specific online communities where the target user is active and where you can post authentically.
+
+**Fail signal:** "Everyone" is the audience. No specific community exists. The user has no shared online identity.
+
+---
+
+### Gate 7 — Is the unit economics clean?
+
+For an indie app with no backend:
+- Zero marginal cost per user (SQLite on device, no server)
+- RevenueCat handles subscription complexity
+- Firebase Crashlytics + Analytics are free at this scale
+- Google Play one-time fee, no ongoing platform cost
+
+**Pass criteria:** Every install costs you nothing. Revenue is pure margin above a fixed development cost.
+
+**Fail signal:** The app requires API calls per user (LLM costs, image processing, data feeds). Marginal cost exists at scale.
+
+---
+
+### Gate 8 — Reddit / community validation
+
+Before building, go talk to the user. Not to sell them the app. To understand whether the problem you identified matches the problem they experience.
+
+Post open questions in the communities identified in Gate 6:
+- "Do you keep your own record of X?"
+- "Has anyone ever caught Y being wrong?"
+- "How do you handle Z when it happens?"
+
+**Pass criteria:** At least 3 independent responses confirming the behaviour or problem, without being prompted.
+
+**Fail signal:** No responses, or responses that reframe the problem differently than you understood it.
+
+---
+
+## Evidence Grounding — The Anti-Hallucination Layer
+
+The eight gates are only as good as the evidence behind them. The pipeline enforces evidence grounding:
+
+### How it works
+
+1. **Scrapers write facts to SQLite** — app names, ratings, review text, download counts. The LLM never generates these.
+2. **LLM gets read-only access** — it reasons over the SQLite evidence, it doesn't generate it.
+3. **Three mechanical checks** catch fabrication:
+   - Evidence IDs cited must exist in the database
+   - Numbers cited must appear in the evidence rows cited
+   - URLs must not be model-emitted (only scraped URLs are valid)
+4. **Semantic drift** is the residual risk — real IDs cited but evidence mischaracterised. The `spotcheck` command surfaces these for human review.
+
+### Why this matters
+
+An LLM asked "is there a gap in the home health aide app category?" will hallucinate a confident answer. appscout doesn't ask the LLM that question. It asks the LLM to reason over 1,210 real reviews and identify patterns — with every claim traceable to a specific review row.
+
+---
+
+## The Validation Output
+
+A passing idea produces:
 
 ```
-collectors ──write──> SQLite (evidence) ──read-only──> model
-                             │                           │
-                             │                    evidence_ids only
-                             ▼                           ▼
-                        validator <───────────── proposed candidates
-                             │
-                        scorer (computes facts in Python)
-                             │
-                        ranked report
+IDEA: [app name]
+PROBLEM: [one sentence — the P1 pain]
+EVIDENCE BASE:
+  - [N] app store reviews citing [gap theme] across [M] apps
+  - Reddit: [specific quotes with usernames]
+  - [enforcement/employer review source]: [specific finding]
+CATEGORY WEAKNESS: [X]% of top apps rated below 4.2
+GAP: [specific gap theme, with evidence IDs]
+PAYWALL: Free = [X]. Pro = [Y]. Natural because [reason].
+DISTRIBUTION: [specific communities]
+VERDICT: BUILD / MARGINAL / PICK ANOTHER
 ```
 
-## Setup
+A MARGINAL verdict means one gate is weak. An idea can be MARGINAL and still worth building — but you go in knowing the risk.
+
+---
+
+## Pipeline Architecture
+
+```
+run.py              — entry point, orchestrates the pipeline
+incumbents.py       — downloads and scores category incumbents
+scout/
+  collect.py        — scrapes Play Store reviews into SQLite
+  db.py             — SQLite schema and query layer
+  llm.py            — LLM provider abstraction (Anthropic/Groq/Gemini)
+  agent.py          — reasoning layer over the evidence
+  score.py          — gap scoring and ranking
+  validate.py       — mechanical anti-hallucination checks
+```
+
+### LLM providers
+
+The pipeline supports three providers, switchable via environment variable:
 
 ```bash
+export LLM_PROVIDER=anthropic  # claude-sonnet-4-6 (default)
+export LLM_PROVIDER=groq       # llama3 (fast, cheap, for iteration)
+export LLM_PROVIDER=gemini     # gemini-flash (large context window)
+```
+
+Use Groq for rapid iteration during collection. Use Anthropic for final scoring — it's more conservative about gap claims and less likely to hallucinate confidence.
+
+---
+
+## Usage
+
+### Setup
+
+```bash
+python -m venv env
+source env/bin/activate
 pip install -r requirements.txt
 
-# free, no credit card -- console.groq.com
+# Set API keys
+export ANTHROPIC_API_KEY=sk-ant-...
 export GROQ_API_KEY=gsk_...
-export SCOUT_PROVIDER=groq        # default
-
-python run.py init
+export GEMINI_API_KEY=AIza...
 ```
 
-### Providers
-
-| `--provider` | Key | Free? | Chunk | Pace | Notes |
-|---|---|---|---|---|---|
-| `groq` | `GROQ_API_KEY` | yes, no card | 9k chars | ~50s | 6k TPM is the binding limit |
-| `gemini` | `GEMINI_API_KEY` | yes | 60k chars | ~6s | ~1M TPM but only ~10 RPM — send few, huge prompts |
-| `anthropic` | `ANTHROPIC_API_KEY` | no | 60k chars | ~27s | strongest instruction-following |
-| `ollama` | none | local | 20k chars | 0s | fully offline, needs a 14B+ model |
-
-Override the model with e.g. `GROQ_MODEL=openai/gpt-oss-120b`.
-
-Limits apply **per organisation (Groq) or per project (Gemini)**, not per key —
-extra API keys do not raise them, and Groq's terms prohibit multiple accounts
-to get around this.
-
-### Groq and Gemini bind on opposite axes
-
-Getting this backwards is how you spend an afternoon staring at 429s.
-
-- **Groq** — ~30 RPM but only 6,000 TPM. *Tokens* bind. Send small prompts,
-  many of them, ~50s apart.
-- **Gemini** — ~1M TPM but only ~10 RPM / 250 RPD on Flash. *Requests* bind.
-  The opposite shape: send few, very large prompts.
-
-`llm.pace_seconds()` takes the stricter of the two, so adding a provider is
-just filling in its numbers. Measured on a 600-row evidence set:
-
-```
-provider     chunk  batches   pace     wall  binds on
-groq          9000       12    50s    9.9m  tokens
-gemini       60000        2     6s    0.2m  requests
-anthropic    60000        2    27s    0.9m  tokens
-ollama       20000        6     0s    0.0m  tokens
-```
-
-Gemini finishes a full run in seconds and spends 2 of its 250 daily requests.
-For this workload it is the best free option by a wide margin.
-
-**Two Gemini caveats.** Pro models left the free tier on 1 April 2026, so free
-means Flash or Flash-Lite only. And free-tier prompts may be used to improve
-Google's products — irrelevant here, since your evidence is public store data,
-but do not point this at anything confidential.
-
-## Use
+### Run the pipeline
 
 ```bash
-# offline dry run — proves the pipeline works, costs nothing
-python run.py collect --mock
-python run.py propose --mock
-python run.py report
+# Collect reviews for a category
+python run.py collect --category "home health aide" --max-apps 50
 
-# real run
-python run.py collect --keyword "blood pressure tracker" --reviews --n 20
-python run.py collect --keyword "medication reminder" --reviews
-python run.py propose --niche "chronic condition logging"
-python run.py report
-python run.py spotcheck        # <- do not skip this
+# Score incumbents
+python incumbents.py --category "home health aide"
+
+# Run gap analysis
+python run.py analyze --category "home health aide"
+
+# Spot-check for semantic drift
+python run.py spotcheck --n 10
 ```
 
-## Why a weak model is acceptable here
+---
 
-Open models fabricate more than frontier ones and follow "never state a number"
-less reliably. That matters less than you would expect, because nothing they
-say is trusted: E1/E2/E3 reject fabrications mechanically. Switching from a
-frontier model to a free one does not move fiction into your output — it raises
-the **rejection rate**. Budget for roughly 20-40% of candidates being rejected
-on Groq versus 5-15% on a frontier model, and for the occasional batch
-returning unparseable JSON (logged, skipped, evidence not lost).
+## Key Learnings
 
-The place the weak model genuinely costs you is idea *quality* — sharper
-wedges, better paywall moments. A workable split: screen wide and cheap on
-Groq, then re-run the survivors once through a frontier model.
+**Research has diminishing returns past a certain point.**
 
-## Why the model's output schema has no numbers in it
+Once an idea has cleared all eight gates with 3+ independent data points, further research is distraction. The compulsion to keep validating is often a proxy for fear of building. Set a clear stopping rule before you start.
 
-The schema it must return contains no volume field, no rating field, no URL
-field. It refers to facts only by `evidence_id`. Numbers are joined back in
-afterwards, from rows a scraper wrote. A model that never types a figure
-cannot invent one.
+**Structural fabrication prevention beats trust.**
 
-## The three mechanical checks
+Don't trust the LLM to be honest about what it found. Build the pipeline so it can't lie — scrapers write facts, the model reads facts, mechanical checks verify citations. Residual risk is semantic drift, which requires human spotcheck.
 
-| Code | Catches | Action |
-|------|---------|--------|
-| E1 | `evidence_id` that isn't in the database | reject |
-| E2 | a number in free text that appears nowhere in the cited evidence | reject |
-| E3 | a URL emitted by the model | reject |
+**The behaviour already existing is the strongest signal.**
 
-Rejected candidates are stored with their reasons, never repaired. Patching
-model output means reasoning over data of unknown quality.
+Some-Butterfly keeping hours in Notes before CareLog existed is more valuable than 1,000 survey responses. Look for the workaround. The workaround is the product.
 
-Run `propose --mock` to watch all three fire: the mock output deliberately
-contains a fabricated id, an invented search volume, and a stray URL.
+**Paywall design should align with the strongest felt pain, not the most obvious feature.**
 
-## What these checks do NOT catch
+CSV export generates the most negative reviews in adjacent categories. The right paywall is on the outcome (catching a short paycheck), not the feature (exporting data).
 
-A candidate can pass every mechanical check and still be wrong, because the
-cited evidence may simply not support the claim made about it. The mock run
-shows exactly this: the surviving candidate asserts that reviewers asked for
-multi-person logging, while its two cited reviews are actually about note-taking
-and offline support. Real ids, no invented numbers, no URL — and a claim the
-evidence does not back.
+**The category gap matters more than the category size.**
 
-That class of error is only catchable by a human reading claim and evidence
-side by side. Which is what `spotcheck` is for, and why the rule is:
+A small category with weak incumbents is better than a large category with strong ones. You don't need the whole market. You need a defensible wedge.
 
-> Sample 5. Verify by hand. If more than one fails, discard the entire run.
+---
 
-Semantic drift like this is systematic, not random. Two bad rows in five means
-the prompt or the evidence selection is broken, and the other rows are suspect
-even if they look fine.
+## CareLog — The First App Built With This Framework
 
-## Tuning
+CareLog is a shadow-record app for US home health aides. It passed all eight gates:
 
-- `scout/score.py` — `COST_PER_*` and `SUBSCRIPTION_PRICE` drive criterion 5.
-  Set these per idea before trusting the unit-economics verdict.
-- `scout/agent.py` — `SYSTEM` holds the eight criteria and the output contract.
-- `scout/validate.py` — `NUM_RE` ignores bare 1–2 digit tokens so that
-  "3 weeks" isn't flagged. Tighten if you want stricter behaviour.
-- `scout/llm.py` — `PROVIDERS` holds chunk sizes and TPM per provider. If you
-  upgrade a tier, raise `tpm` and pacing recalculates automatically.
+| Gate | Evidence |
+|------|----------|
+| Problem exists | DOL enforcement: $93K back wages for 16hr days paid as 12-13hrs |
+| Behaviour already happening | Reddit: "I keep it in a note app... make sure my paystubs match up" |
+| Category weak | 61% of 27 apps rated below 4.2. clock_failure gap in 11 apps |
+| Buildable solo | Local-first SQLite, no backend, no agency API needed |
+| Natural paywall | Free: clock in/out + history. Pro: paystub comparison |
+| User reachable | r/HomeHealthAides, r/CNA, Facebook caregiver groups, TikTok #homehealth |
+| Unit economics clean | Zero marginal cost per install |
+| Community validated | 5 independent Reddit responses confirming manual record-keeping |
 
-## Deliberate design choices
+---
 
-**Ordinal, not absolute.** Keyword volume is a modelled estimate even at the
-source, so `score.py` ranks candidates rather than applying cutoffs like
-"volume > 10,000". Ranking survives noisy inputs; thresholds don't.
+## License
 
-**Tiered output.** Every reported field is marked FACT, ESTIMATE or INFERENCE.
-Most bad decisions come from a model's guess sitting in the same column as a
-scraped number, formatted identically.
-
-**Cheap filters first.** Rule checks and model reasoning run over all
-candidates; paid API lookups only run on survivors. Running expensive lookups
-across 200 candidates burns quota and produces noise.
-
-## Expected yield
-
-From ~200 candidates, expect 3–5 to pass all eight criteria and 1–2 worth
-building. If a run returns 40 passes, the criteria aren't being applied
-strictly — usually `keyword_opportunity` (it will call any crowded keyword
-beatable) or `paywall_moment` (it will invent one for anything).
+MIT. Use it, fork it, build on it. If you find a good idea with it, ship the app.
