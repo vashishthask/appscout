@@ -1,0 +1,27 @@
+# Environment and API keys
+env/
+.env
+*.env
+config.ini
+
+# Data files — too large and contains scraped data
+data/
+reviews.txt
+candidates.txt
+incumbents.tsv
+files.zip
+files/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# SQLite databases
+*.db
+*.sqlite
