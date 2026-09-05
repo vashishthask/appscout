@@ -1090,3 +1090,13 @@ python run.py spotcheck --census
 | ASO | Aggressive listing optimisation | Store listing written before code (Stage 6) |
 
 The workflow automates the browsing and scoring. The human judgement — which trend is real, which candidate feels right, which gap is worth solving — stays with you.
+
+---
+
+## Known Bugs and TODOs
+
+- `run.py collect --app-id` not supported — use `--keyword` instead, but single-app collection has a NoneType bug pending fix
+- `candidate_finder.py` shows "Updated: 1970-01-21" — Unix timestamp parsing bug, verify last-updated manually on Play Store
+- `trend_finder.py` LLM interpretation not updated to Groq yet — interpretation step silently fails but scoring still works
+- Groq model to use: `groq/compound-mini` (llama3-8b-8192 decommissioned, llama-3.1-8b-instant not available on all accounts)
+
