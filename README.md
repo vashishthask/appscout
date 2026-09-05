@@ -721,3 +721,372 @@ python run.py spotcheck --census
 ```
 
 The output is a ranked list of specific missing features with evidence IDs — your product spec for the clone.
+
+---
+
+## Recommended External Tools
+
+These tools complement the appscout pipeline. Use them at the specific gates noted.
+
+### Sensor Tower (sensortower.com)
+
+**Use at:** K1 revenue floor (Strategy B), competitor revenue estimates
+
+Pradeep's description: *"Sensor Tower mein hum dekh sakte hain ki koi app kitna revenue generate kar raha hai. Exact figure nahi but approximate figure. Jaise Social Blade dekhte hain YouTubers ka — kuch waisa hi hai apps ke liye."*
+
+**What it shows:**
+- Estimated monthly revenue for any app on Play Store or App Store
+- Estimated download counts
+- Category revenue rankings
+- Revenue trend over time (is it growing or declining?)
+
+**Free tier:** download ranges and revenue tiers visible without paying. Enough for K1 screening.
+
+**K1 integration for Strategy B (clone and improve):**
+```
+Target incumbent's Sensor Tower estimated monthly revenue
+× 0.1 (you're a new entrant with zero reviews — 10% is optimistic)
+× 12 months
+× 0.8 net multiplier
+= year-1 revenue estimate
+```
+More accurate than the category median method used in Strategy A.
+
+**Limitation:** estimates are models, not actuals. Error bars are wide for small niche apps. Use as directional (is this making $100/month or $10,000/month?) not precise.
+
+---
+
+### Astro (asotools.io or similar ASO tool)
+
+**Use at:** E5 distribution channels, ASO keyword research
+
+Pradeep's description: *"Keyword research ke liye main Astro use karta hoon. Wahan pe dikhta hai ki is keyword ko kitne log search kar rahe hain aur kitna competition hai."*
+
+**What it shows:**
+- Keyword search volume on Play Store
+- Keyword difficulty / competition score (0–100)
+- What keywords a specific app ranks for
+- Ranking movement over time
+
+**The sweet spot to look for:**
+- Volume: meaningful (relative to category)
+- Competition: below 40
+- Top 3 results: rated below 4.0 or off-target for your specific user
+
+That combination = an ASO opportunity. A new app can rank for this keyword within months.
+
+**E5 integration:**
+```bash
+# After running incumbents.py, take the top weakest incumbent
+# Look up its keywords in Astro
+# Find keywords with volume + low competition where it ranks poorly
+# Those are your target keywords for the store listing
+```
+
+---
+
+### data.ai (data.ai, formerly App Annie)
+
+**Use at:** K1 revenue floor, category download rankings
+
+Alternative to Sensor Tower with a more generous free tier. Better for category-level download rankings than individual app revenue estimates.
+
+---
+
+### Play Store itself
+
+**Use at:** K4 graveyard, Strategy B target identification
+
+The fastest category map available. Two features worth using:
+
+**"Similar apps"** — shown on every app listing. Shows what Play Store considers competitors. Use this to find the full competitive set before running incumbents.py.
+
+**"Users also installed"** — shows the actual user behaviour graph. If users of the weak incumbent also install your category, that's distribution signal.
+
+**Search the full catalogue** — not just top results. Search your specific premise with quotes. "Shift tracker home health" not just "shift tracker." This surfaces the graveyard (K4) that the top-50 scraper misses.
+
+---
+
+### Sensor Tower + Astro combined workflow (Pradeep's method)
+
+```
+Browse Play Store category
+        ↓
+Spot an app that looks interesting or underserved
+        ↓
+Sensor Tower: is it making money?
+  < $1,000/month → skip
+  $1,000–$10,000/month → interesting
+  > $10,000/month → strong signal, worth cloning
+        ↓
+Astro: what keywords does it rank for?
+  Find keywords with volume + competition < 40
+        ↓
+Can I rank for those keywords with a new app?
+        ↓
+Run K1 with Sensor Tower revenue estimate
+        ↓
+If K1 passes → run full v2.1 pipeline
+```
+
+This is a faster, revenue-grounded version of the appscout idea-finding phase. Combine it with the full v2.1 framework for validation once a candidate passes the initial screen.
+
+
+---
+
+## The Complete Workflow — From Zero to Build Decision
+
+This is the full end-to-end process combining Pradeep's trend-following approach with the appscout v2.1 validation framework. Run these steps in order. Do not skip ahead.
+
+```
+STAGE 1: Find trending categories     (automated, ~15 min)
+STAGE 2: Find weak incumbents         (automated, ~30 min)
+STAGE 3: Verify revenue + keywords    (manual, ~15 min)
+STAGE 4: Full v2.1 validation         (semi-automated, ~4 hours)
+STAGE 5: Build decision               (manual, ~1 hour)
+STAGE 6: Store listing before code    (manual, ~2 hours)
+```
+
+Total active time: ~8 hours over 4-5 days.
+
+---
+
+### Stage 1 — Find trending categories
+
+**Tool:** `trend_finder.py`
+**Time:** 15 minutes
+**Source:** Google Trends (free, no API key required)
+
+```bash
+python trend_finder.py
+```
+
+Or with custom domains:
+
+```bash
+python trend_finder.py --domains "caregiver app,nurse app,shift tracker,time clock"
+```
+
+**What it outputs:**
+- Top 10 trending app categories in the US market
+- 6-month trend direction (RISING / STABLE / DECLINING)
+- Related rising queries
+- The exact Play Store search query to pass to Stage 2
+
+**What to look for:**
+- RISING with > +30% six-month change
+- Categories adjacent to a clear user pain
+- Not pure entertainment (games, social) — the framework can't help there
+
+**Manual check (2 minutes):**
+Open Google Trends yourself and verify the top result looks real. pytrends occasionally returns noisy data. If a category shows RISING but the chart looks flat, trust your eyes.
+
+---
+
+### Stage 2 — Find weak incumbents in trending categories
+
+**Tool:** `candidate_finder.py`
+**Time:** 20-30 minutes
+**Source:** Play Store (scraped via google-play-scraper)
+
+Take the top 2-3 categories from Stage 1 and run:
+
+```bash
+python candidate_finder.py --categories "shift tracker app,work hours log,time clock"
+```
+
+**What it outputs:**
+- Apps with rating below 4.3 and estimated revenue above $500/month
+- Clone score 0-100 for each (based on complaint gap analysis)
+- Top complaint themes — your product spec
+- Play Store links
+
+**What to look for:**
+- Clone score above 70
+- Last updated 6+ months ago (abandoned developer)
+- Top complaint is a missing FEATURE (not a crash or price complaint)
+- The missing feature is buildable in a weekend
+
+**Note on the revenue estimate:**
+The script uses a proxy formula, not Sensor Tower. Treat it as directional — is this app in the $500/month range or the $5,000/month range? Exact figures come in Stage 3.
+
+---
+
+### Stage 3 — Verify revenue and keyword opportunity
+
+**Tools:** Sensor Tower (manual), Astro (manual)
+**Time:** 15 minutes
+**Cost:** Free tier of both tools is sufficient
+
+Take the top 3 candidates from Stage 2.
+
+**Sensor Tower (5 minutes):**
+1. Go to sensortower.com
+2. Search each app by name
+3. Look at estimated monthly revenue and download trend
+4. Pass threshold: incumbent estimated > $1,000/month
+5. If below $500/month: skip this candidate, move to next
+
+**Astro (10 minutes):**
+1. Go to asotools.io (or similar ASO tool)
+2. Enter the top 2-3 keywords for your app concept
+3. Check volume (how many people search this) and competition (0-100)
+4. Pass threshold: at least one keyword with volume > low AND competition < 40
+5. If every keyword has competition > 70: ASO path is closed, skip this candidate
+
+**Output of Stage 3:**
+One candidate that passes both checks. If none pass, go back to Stage 1 with different domain seeds.
+
+---
+
+### Stage 4 — Full v2.1 validation
+
+**Tools:** appscout pipeline + manual research
+**Time:** 4 hours active, 72 hours elapsed (Reddit wait)
+
+Run the kill-gates first. Any fail = stop immediately.
+
+**K1 — Revenue floor (20 minutes):**
+
+Use the Sensor Tower number from Stage 3 for the Strategy B version:
+
+```
+Incumbent monthly revenue × 0.1 × 12 × 0.8 = your year-1 estimate
+Pass: > $10,000/year
+Fail: < $10,000/year → PICK ANOTHER
+```
+
+**K2 — Segment pays (10 minutes):**
+
+Search Reddit and app reviews for evidence the segment pays for software.
+Pass: 3+ data points naming a paid app or subscription.
+Fail: "nothing, ever" → PICK ANOTHER
+
+**K3 — Duplicate entry (5 minutes):**
+
+Does the user already enter this data into a mandated system?
+Pass: no required parallel system
+Fail: yes, and your app can't read from it → PICK ANOTHER
+
+**K4 — Graveyard (10 minutes):**
+
+Search Play Store for your exact premise. How many apps with < 1,000 installs?
+Pass: fewer than 5
+Fail: 5 or more with same premise → PICK ANOTHER
+
+**Evidence gates (2 hours):**
+
+```bash
+# Pull reviews for the target app
+python run.py collect --app-id <target_app_id> --max-reviews 500
+
+# Run gap analysis
+python run.py analyze --single-app <target_app_id>
+
+# Spotcheck all inferential claims
+python run.py spotcheck --census
+```
+
+Review the gap analysis output. Apply E2 (effort delta), E3 (complaint taxonomy + platform constraint + policy risk), E4 (buildable solo), E5 (channels modelled).
+
+**Costly signal gates (run during the 72-hour Reddit wait):**
+
+C1 — Price test:
+- Build a one-page landing page with real price
+- Run $75 of Reddit or Meta ads, OR DM payment links during user interviews
+- Pass: ≥ 3 cards entered
+
+C2 — User discovery:
+- Post research questions in the communities found at E5
+- DM people who respond, conduct 20 interviews
+- Four questions in order: what did you do / what did it cost / what do you pay for / here's the link
+- Pass: ≥ 60% confirm behaviour, ≥ 3 cards entered
+
+---
+
+### Stage 5 — Build decision
+
+**Time:** 1 hour
+**Output:** Completed verdict block
+
+Fill in the v2.1 verdict template:
+
+```
+IDEA: [name]
+PROBLEM: [one sentence]
+
+KILL-GATES:
+  K1 Revenue floor:   [P/F] $[mid] / $[low]
+  K2 Segment pays:    [P/F] [evidence]
+  K3 Duplicate entry: [P/F]
+  K4 Graveyard:       [P/F] [N] apps found
+
+EVIDENCE:
+  E1-E5: [summary of each gate]
+
+COSTLY SIGNAL:
+  C1: [cards entered]
+  C2: [user confirmation rate]
+
+GAP: [claim] [n/N rows, auditor: SUPPORTED]
+
+FILTER WARNING: [N] gates × 10% = [X]% false-negative risk
+
+VERDICT: BUILD / PICK ANOTHER
+```
+
+If BUILD: proceed to Stage 6.
+If PICK ANOTHER: note which gate failed. Go back to Stage 2 with a different candidate, or Stage 1 with different domains.
+
+---
+
+### Stage 6 — Write the store listing before writing code
+
+**Time:** 2 hours
+**Output:** Store listing document
+
+Write these before opening your IDE:
+
+1. **App title** (30 characters max)
+2. **Short description** (80 characters) — lead with the outcome, not the feature
+3. **Long description** (4,000 characters max) — use real user quotes from C2 interviews
+4. **Five screenshot captions** — map to the screen → caption mapping in CLAUDE.md
+5. **Keywords** — use the Astro output from Stage 3
+
+If you cannot write a compelling store listing, the idea is not clear enough yet. Do not proceed to code until the listing is written.
+
+---
+
+### The full command sequence
+
+```bash
+# Stage 1 — trending categories
+python trend_finder.py --output trending.json
+
+# Stage 2 — weak incumbents in top categories
+python candidate_finder.py \
+  --categories "PASTE play_store_query FROM trending.json" \
+  --output candidates.json
+
+# Stage 4 — collect and analyze top candidate
+python run.py collect --app-id PASTE_APP_ID_FROM_CANDIDATES --max-reviews 500
+python run.py analyze --single-app PASTE_APP_ID
+python run.py spotcheck --census
+
+# Then manually: kill-gates, price test, user interviews, verdict
+```
+
+---
+
+### What Pradeep does vs what this workflow does
+
+| Step | Pradeep (manual) | This workflow (automated where possible) |
+|------|-----------------|------------------------------------------|
+| Find trending category | Browse Play Store, follow AI trend | `trend_finder.py` via Google Trends |
+| Find revenue-generating app | Sensor Tower (manual) | `candidate_finder.py` proxy + Sensor Tower manual verify |
+| Check keyword opportunity | Astro (manual) | Astro manual (Stage 3) |
+| Validate the idea | Instinct + market knowledge | Full v2.1 pipeline (Stage 4) |
+| Build | Flutter + Claude Code | Flutter + Claude Code |
+| ASO | Aggressive listing optimisation | Store listing written before code (Stage 6) |
+
+The workflow automates the browsing and scoring. The human judgement — which trend is real, which candidate feels right, which gap is worth solving — stays with you.
