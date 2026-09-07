@@ -300,8 +300,10 @@ def find_candidates(
             # Build candidate
             last_updated = app_data.get('updated', '')
             if isinstance(last_updated, (int, float)):
-                last_updated = datetime.fromtimestamp(last_updated/1000).strftime('%Y-%m-%d')
-
+                if last_updated > 0:
+                    last_updated = datetime.fromtimestamp(last_updated/1000).strftime('%Y-%m-%d')
+                else:
+                    last_updated = "unknown"
             candidate = AppCandidate(
                 app_id=app_id,
                 title=title,

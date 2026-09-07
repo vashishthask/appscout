@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-09-05T11:48:34.770721",
+  "categories_searched": [
+    "time clock employee",
+    "shift tracker"
+  ],
+  "total_candidates": 8,
+  "candidates": [
+    {
+      "app_id": "com.ontheclock.otc.otc",
+      "title": "OnTheClock Employee Time Clock",
+      "category": "time clock employee",
+      "rating": 3.28,
+      "rating_count": 696,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "OnTheClock: Your Ultimate All-in-one Tool for Employee Time Tracking, Scheduling, PTO Management, and Payroll \ud83d\udd52\r\n\r\nWelcome to OnTheClock, the ultimate time-tracking, scheduling, and payroll app for sm",
+      "estimated_monthly_revenue": 29,
+      "top_complaints": [
+        "cannot clock in/out reliably",
+        "app freezes or is laggy",
+        "cannot scroll to view full time card/pay period"
+      ],
+      "clone_score": 82,
+      "clone_rationale": "Low rating with many reviews, high install base, and an abandoned app that repeatedly fails to let users clock in/out and view full time cards indicates strong clone potential.",
+      "search_query": "time clock employee"
+    },
+    {
+      "app_id": "com.thisclicks.wagebase",
+      "title": "Time Clock Terminal",
+      "category": "time clock employee",
+      "rating": 2.5053763,
+      "rating_count": 533,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "The When I Work Time Clock Terminal app makes it easy for your employees to clock in and out of their shifts. Set up the app on a tablet at your workplace using a valid When I Work account with Attend",
+      "estimated_monthly_revenue": 20,
+      "top_complaints": [
+        "slow and cumbersome clock\u2011in process",
+        "no note field for employees when clocking in/out",
+        "compatibility issues/crashes on many Android devices"
+      ],
+      "clone_score": 82,
+      "clone_rationale": "Low rating, high install base, abandoned app, and a clear missing note feature that can be added quickly make it a strong clone opportunity.",
+      "search_query": "time clock employee"
+    },
+    {
+      "app_id": "co.tanda.timeclock",
+      "title": "Workforce.com: Time Clock",
+      "category": "time clock employee",
+      "rating": 3.54,
+      "rating_count": 400,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "Welcome to Workforce.com, the #1 Time Clock and Workforce Management app. See how easy it is to build schedules, view and approve timesheets, and manage time off & unavailability. We're happy to answe",
+      "estimated_monthly_revenue": 35,
+      "top_complaints": [
+        "Clock\u2011in functionality issues",
+        "App performance and crashes",
+        "Country/region selection problems"
+      ],
+      "clone_score": 78,
+      "clone_rationale": "Low rating with many reviews, solid install base, and a clear, easily\u2011fixable missing photo\u2011capture feature make it a promising target despite recent updates.",
+      "search_query": "time clock employee"
+    },
+    {
+      "app_id": "timeforge.android.employee",
+      "title": "TimeForge Employee",
+      "category": "time clock employee",
+      "rating": 3.78,
+      "rating_count": 439,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "Do you use TimeForge to clock in/out for work or to view your schedule? Perhaps you'd like to submit a time off request or trade a shift with a coworker but aren't able to get to a computer?\r\n\r\nNo pro",
+      "estimated_monthly_revenue": 41,
+      "top_complaints": [
+        "Login/credential errors",
+        "Network connection failures",
+        "Missing Google Calendar integration"
+      ],
+      "clone_score": 78,
+      "clone_rationale": "Decent install base, low rating, and outdated app with clear demand for calendar integration make it a good clone target.",
+      "search_query": "time clock employee"
+    },
+    {
+      "app_id": "com.tracktik.shift",
+      "title": "TrackTik SHIFT",
+      "category": "shift tracker",
+      "rating": 3.87,
+      "rating_count": 489,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "New! For TrackTik Scheduling\r\n\r\nTrackTik SHIFT is a mobile app that was created for employees in the security industry to provide them with greater visibility on their schedule as well as a more direc",
+      "estimated_monthly_revenue": 43,
+      "top_complaints": [
+        "Frequent logouts and login/password reset problems",
+        "App lag and slow performance",
+        "Location verification prevents clock\u2011in"
+      ],
+      "clone_score": 75,
+      "clone_rationale": "Decent demand and low rating indicate unhappy users, but recent updates and technical login issues lower the upside.",
+      "search_query": "shift tracker"
+    },
+    {
+      "app_id": "com.swipeclock.mobile",
+      "title": "TimeWorksPlus Employee",
+      "category": "time clock employee",
+      "rating": 3.2,
+      "rating_count": 629,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "This app is for users of TimeWorksPlus, WorkforceHUB, and TimeWorksExpress users only.\r\n\r\nTimeWorksPlus Employee is a workforce management and HRMS solution that simplifies how employees track their h",
+      "estimated_monthly_revenue": 27,
+      "top_complaints": [
+        "login/password reset problems",
+        "frequent logouts and authentication failures",
+        "app crashes / fails to load"
+      ],
+      "clone_score": 68,
+      "clone_rationale": "High install base and low rating show demand, but recent updates and technical crash complaints lower the upside.",
+      "search_query": "time clock employee"
+    },
+    {
+      "app_id": "com.TCW",
+      "title": "Time Clock Wizard",
+      "category": "time clock employee",
+      "rating": 2.93,
+      "rating_count": 678,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "WHY US\r\n\u2022 Simple and easy to use dashboard.\r\n\u2022 Employees can clock in and out, add time sheet changes, and view their work schedule on-the-go.\r\n\u2022 On-the-clock GPS tracking\r\n\u2022 Intuitive user experience",
+      "estimated_monthly_revenue": 21,
+      "top_complaints": [
+        "App crashes and requires frequent reinstall",
+        "Automatic logouts / unstable login sessions",
+        "Clock\u2011in/out failures (often due to GPS or loading issues)"
+      ],
+      "clone_score": 55,
+      "clone_rationale": "Low rating and strong install base suggest demand, but recent updates and frequent crash/reinstall complaints lower the upside.",
+      "search_query": "time clock employee"
+    },
+    {
+      "app_id": "com.joinhomebase.hub.standalone",
+      "title": "Time Clock by Homebase",
+      "category": "time clock employee",
+      "rating": 2.71,
+      "rating_count": 260,
+      "installs": "100,000+",
+      "last_updated": "1970-01-21",
+      "has_iap": false,
+      "price": 0,
+      "description_snippet": "<h1><b>The Homebase time clock helps you:</b></h1>\r\n\r\n\ud83d\udcb5<b>Reduce payroll headaches.</b> Accurately track your employees\u2019 hours, and edit time cards when necessary. Then easily export to run payroll.\r\n",
+      "estimated_monthly_revenue": 20,
+      "top_complaints": [
+        "Login/account access problems",
+        "Incompatible with newer Android versions / device incompatibility",
+        "Broken password\u2011reset link"
+      ],
+      "clone_score": 52,
+      "clone_rationale": "Low rating, solid install base and a clear missing quick\u2011clock feature suggest opportunity, but recent updates and mostly login\u2011related bugs reduce upside.",
+      "search_query": "time clock employee"
+    }
+  ]
+}

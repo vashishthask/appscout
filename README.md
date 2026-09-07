@@ -1099,4 +1099,5 @@ The workflow automates the browsing and scoring. The human judgement — which t
 - `candidate_finder.py` shows "Updated: 1970-01-21" — Unix timestamp parsing bug, verify last-updated manually on Play Store
 - `trend_finder.py` LLM interpretation not updated to Groq yet — interpretation step silently fails but scoring still works
 - Groq model to use: `groq/compound-mini` (llama3-8b-8192 decommissioned, llama-3.1-8b-instant not available on all accounts)
-
+- Post-CareLog-launch:
+    Extract flutter-app-template repo from working CareLog codebase

@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-09-05T11:09:04.320838",
+  "domains_scanned": 27,
+  "method": "Play Store search (Google Trends unavailable)",
+  "opportunities": [
+    {
+      "domain": "caregiver hours",
+      "opportunity_score": 68.3,
+      "avg_rating": 3.8,
+      "weak_incumbent_count": 7,
+      "best_clone_target": "Care.com: Hire Caregivers",
+      "best_clone_id": "com.care.android.careview",
+      "best_clone_rating": 2.9988453,
+      "best_clone_installs": "1,000,000+",
+      "top_apps": [
+        "Caretracker - Track hours",
+        "Help at Home Caregiver Connect",
+        "Caregiver Mobile",
+        "Care.com: Hire Caregivers",
+        "HomePay Time Tracker"
+      ],
+      "rationale": "Weak category \u2014 avg 3.8/5. Best clone target: Care.com: Hire Caregivers (1,000,000+ installs, 2.9988453/5).",
+      "play_store_query": "caregiver hours"
+    },
+    {
+      "domain": "time clock employee",
+      "opportunity_score": 61.1,
+      "avg_rating": 3.87,
+      "weak_incumbent_count": 6,
+      "best_clone_target": "OnTheClock Employee Time Clock",
+      "best_clone_id": "com.ontheclock.otc.otc",
+      "best_clone_rating": 3.28,
+      "best_clone_installs": "100,000+",
+      "top_apps": [
+        "OnTheClock Employee Time Clock",
+        "Time Clock: Easy Tracker",
+        "ezClocker: Employee Time Track",
+        "TimeClock Plus Clock",
+        "Time Clock Wizard"
+      ],
+      "rationale": "Weak category \u2014 avg 3.9/5. Best clone target: OnTheClock Employee Time Clock (100,000+ installs, 3.28/5).",
+      "play_store_query": "time clock employee"
+    },
+    {
+      "domain": "AI avatar generator",
+      "opportunity_score": 60.8,
+      "avg_rating": 4.08,
+      "weak_incumbent_count": 4,
+      "best_clone_target": "Dawn AI - Avatar Generator",
+      "best_clone_id": "com.bendingspoons.dawn.ai",
+      "best_clone_rating": 2.026415,
+      "best_clone_installs": "5,000,000+",
+      "top_apps": [
+        "Avatarro: AI Avatar Maker",
+        "Dawn AI - Avatar Generator",
+        "AI Avatar Maker: Create Avatar",
+        "AI AVATAR-Your Companion",
+        "DreamFace: AI Video Generator"
+      ],
+      "rationale": "Mixed category \u2014 4 weak incumbents despite avg 4.1/5. Clone opportunity exists.",
+      "play_store_query": "AI avatar generator"
+    },
+    {
+      "domain": "delivery driver log",
+      "opportunity_score": 59.6,
+      "avg_rating": 3.77,
+      "weak_incumbent_count": 6,
+      "best_clone_target": "Delivery.com Driver",
+      "best_clone_id": "com.deliverycomcartwheel.driver",
+      "best_clone_rating": 3.4285715,
+      "best_clone_installs": "50,000+",
+      "top_apps": [
+        "Drivers Daily Log",
+        "DriverLog Logbook",
+        "Driver Log book",
+        "Delivery Log: Driver Tracker",
+        "Motive Driver"
+      ],
+      "rationale": "Weak category \u2014 avg 3.8/5. Best clone target: Delivery.com Driver (50,000+ installs, 3.4285715/5).",
+      "play_store_query": "delivery driver log"
+    },
+    {
+      "domain": "gig worker tracker",
+      "opportunity_score": 59.1,
+      "avg_rating": 4.0,
+      "weak_incumbent_count": 4,
+      "best_clone_target": "GigSmart Get Gigs",
+      "best_clone_id": "com.gigsmart.worker",
+      "best_clone_rating": 3.5426574,
+      "best_clone_installs": "1,000,000+",
+      "top_apps": [
+        "GigSmart Get Gigs",
+        "ShiftTracker: Gig Worker Pay",
+        "Gig Worker Expense Tracker",
+        "Stride: Mileage & Tax Tracker",
+        "Solo: Your Gig Business App"
+      ],
+      "rationale": "Weak category \u2014 avg 4.0/5. Best clone target: GigSmart Get Gigs (1,000,000+ installs, 3.5426574/5).",
+      "play_store_query": "gig worker tracker"
+    },
+    {
+      "domain": "symptom tracker",
+      "opportunity_score": 53.5,
+      "avg_rating": 4.16,
+      "weak_incumbent_count": 3,
+      "best_clone_target": "WebMD: Symptom Checker",
+      "best_clone_id": "com.webmd.android",
+      "best_clone_rating": 4.0583234,
+      "best_clone_installs": "10,000,000+",
+      "top_apps": [
+        "Symptom, Mood & Period Tracker",
+        "Life Notes - Symptom Tracking",
+        "Chronic Insights symptom diary",
+        "Human Health Tracker",
+        "Guava: Health Tracker"
+      ],
+      "rationale": "Mixed category \u2014 3 weak incumbents despite avg 4.2/5. Clone opportunity exists.",
+      "play_store_query": "symptom tracker"
+    },
+    {
+      "domain": "repair request log",
+      "opportunity_score": 52.6,
+      "avg_rating": 3.46,
+      "weak_incumbent_count": 3,
+      "best_clone_target": "Vehicle Maintenance Log",
+      "best_clone_id": "com.jtnrdev.vehiclemaintenance",
+      "best_clone_rating": 3.9,
+      "best_clone_installs": "50,000+",
+      "top_apps": [
+        "Vehicle Maintenance Log",
+        "Truck Maintenance & Repair Log",
+        "Maintenance Management",
+        "Repair Log: Moto & Car",
+        "RepairProof: Phone Repair Log"
+      ],
+      "rationale": "Very weak category \u2014 avg 3.5/5. 3 of 5 apps below 4.0.",
+      "play_store_query": "repair request log"
+    },
+    {
+      "domain": "AI photo editor",
+      "opportunity_score": 51.2,
+      "avg_rating": 4.3,
+      "weak_incumbent_count": 3,
+      "best_clone_target": "Lensa: photo editor & AI art",
+      "best_clone_id": "com.lensa.app",
+      "best_clone_rating": 4.063584,
+      "best_clone_installs": "10,000,000+",
+      "top_apps": [
+        "Photoroom: AI Photo Editor",
+        "Photo Editor - Polish",
+        "Picsart AI Photo Editor, Video",
+        "Canva: AI Photo & Video Editor",
+        "AI Photo Editor - Lumii"
+      ],
+      "rationale": "Mixed category \u2014 3 weak incumbents despite avg 4.3/5. Clone opportunity exists.",
+      "play_store_query": "AI photo editor"
+    },
+    {
+      "domain": "medication reminder",
+      "opportunity_score": 42.7,
+      "avg_rating": 4.27,
+      "weak_incumbent_count": 3,
+      "best_clone_target": "Dosecast - Pill Reminder App",
+      "best_clone_id": "com.montunosoftware.dosecast",
+      "best_clone_rating": 3.51,
+      "best_clone_installs": "100,000+",
+      "top_apps": [
+        "Medisafe Pill & Med Reminder",
+        "Pillo: Pill Reminder & Alarm",
+        "Meds & Pill Reminder MyTherapy",
+        "Cute Pill: Medication Reminder",
+        "Mewdicate: Pill Reminder Alarm"
+      ],
+      "rationale": "Mixed category \u2014 3 weak incumbents despite avg 4.3/5. Clone opportunity exists.",
+      "play_store_query": "medication reminder"
+    },
+    {
+      "domain": "work hours log",
+      "opportunity_score": 39,
+      "avg_rating": 4.5,
+      "weak_incumbent_count": 2,
+      "best_clone_target": "Timesheet - Work Time Tracker",
+      "best_clone_id": "com.rauscha.apps.timesheet",
+      "best_clone_rating": 3.7301588,
+      "best_clone_installs": "1,000,000+",
+      "top_apps": [
+        "Work Log",
+        "WorkingHours Time Tracker",
+        "Timesheet - Work Hours Tracker",
+        "Time Clock: Easy Tracker",
+        "Timesheet: Work Hours Tracker"
+      ],
+      "rationale": "Strong category \u2014 avg 4.5/5. Limited opportunity.",
+      "play_store_query": "work hours log"
+    }
+  ]
+}
